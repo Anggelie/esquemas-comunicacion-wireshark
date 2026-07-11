@@ -1,0 +1,937 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================
+% PAQUETES
+% =========================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{url}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric
+}
+
+% =========================================================
+% CONFIGURACIÓN
+% =========================================================
+
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\headheight}{15pt}
+\renewcommand{\arraystretch}{1.35}
+
+\definecolor{uvggreen}{RGB}{37,102,61}
+\definecolor{lightgreen}{RGB}{232,242,235}
+\definecolor{lightgray}{RGB}{245,245,245}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdftitle={Laboratorio 1: Esquemas de Comunicación},
+    pdfauthor={Anggelie Velásquez, Mía Fuentes, Javier España y José Mérida}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{CC3067 -- Redes}
+\fancyhead[R]{Laboratorio 1}
+\fancyfoot[C]{\thepage}
+
+\newcommand{\protocolmessage}[1]{
+    \begin{center}
+        \fcolorbox{uvggreen}{lightgreen}{
+            \parbox{0.42\textwidth}{
+                \centering
+                \texttt{\textbf{#1}}
+            }
+        }
+    \end{center}
+}
+
+% =========================================================
+% DOCUMENTO
+% =========================================================
+
+\begin{document}
+
+% =========================================================
+% CARÁTULA
+% =========================================================
+
+\begin{titlepage}
+
+    \centering
+
+    {\Large\textbf{Universidad del Valle de Guatemala}\par}
+    \vspace{0.25cm}
+
+    {\large Facultad de Ingeniería\par}
+    {\large Departamento de Ciencias de la Computación\par}
+
+    \vspace{0.4cm}
+
+    {\large CC3067 -- Redes\par}
+    {\large Semestre II -- 2026\par}
+
+    \vfill
+
+    {\color{uvggreen}\rule{\textwidth}{1.2pt}}
+
+    \vspace{0.7cm}
+
+    {\LARGE\textbf{Laboratorio No. 1}\par}
+
+    \vspace{0.45cm}
+
+    {\Huge\color{uvggreen}\textbf{Esquemas de Comunicación}\par}
+
+    \vspace{0.35cm}
+
+    {\LARGE\textbf{Parte 1}\par}
+
+    \vspace{0.7cm}
+
+    {\color{uvggreen}\rule{\textwidth}{1.2pt}}
+
+    \vfill
+
+    \begin{minipage}{0.88\textwidth}
+
+        \textbf{\large Pareja responsable}
+
+        \vspace{0.3cm}
+
+        \begin{tabular}{p{10cm}r}
+            Anggelie Lizeth Velásquez Asencio & 221181 \\
+            Mía Fuentes & 23775 \\
+        \end{tabular}
+
+        \vspace{0.8cm}
+
+        \textbf{\large Pareja colaboradora}
+
+        \vspace{0.3cm}
+
+        \begin{tabular}{p{10cm}r}
+            Javier España & 23361 \\
+            José Mérida & 201105 \\
+        \end{tabular}
+
+        \vspace{0.8cm}
+
+        \textbf{Fecha de entrega:} 10 de julio de 2026
+
+    \end{minipage}
+
+    \vfill
+
+    {\large Guatemala, 2026\par}
+
+\end{titlepage}
+
+% =========================================================
+% ÍNDICE
+% =========================================================
+
+\tableofcontents
+\newpage
+
+% =========================================================
+% INTRODUCCIÓN
+% =========================================================
+
+\section{Introducción}
+
+La comunicación de información requiere que el emisor y el receptor compartan un conjunto de reglas para representar, transmitir e interpretar correctamente los mensajes. Antes de la aparición de las redes de computadoras modernas, diferentes sistemas permitieron enviar información a distancia mediante señales eléctricas, pulsos, sonidos y representaciones binarias.
+
+Entre estos sistemas se encuentran el código Morse y el código Baudot. El código Morse representa letras y números mediante combinaciones de señales cortas y largas, mientras que el código Baudot utiliza secuencias binarias de cinco bits. Aunque ambos fueron diseñados para transmitir información, cada uno presenta diferencias relacionadas con su velocidad, facilidad de uso y posibilidad de cometer errores.
+
+En la primera etapa del laboratorio se realizó una transmisión en vivo utilizando ambos códigos. Cada participante debía enviar y recibir distintos mensajes, procurando interpretar correctamente las señales sin interrumpir el proceso.
+
+Posteriormente se trabajó con una modalidad empaquetada. En esta etapa, el mensaje era grabado completamente como una nota de voz antes de enviarse. El receptor podía reproducir el audio varias veces y realizar la decodificación con mayor detenimiento.
+
+La última etapa consistió en diseñar un protocolo de conmutación de mensajes. Para ello, tres participantes actuaron como clientes y una persona desempeñó el papel de conmutador. El conmutador recibía las notas de voz, identificaba al destinatario y reenviaba el contenido correspondiente.
+
+Esta dinámica permitió representar, a pequeña escala, conceptos fundamentales de las redes de computadoras, como el direccionamiento, la confirmación de entrega, la disponibilidad de un servicio, el control del flujo, la latencia, los cuellos de botella y la función de los dispositivos intermediarios.
+
+% =========================================================
+% OBJETIVOS
+% =========================================================
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Comprender el funcionamiento de distintos esquemas de comunicación mediante la transmisión práctica de mensajes y el diseño de un protocolo básico de conmutación.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+    \item Comparar la facilidad de transmisión y recepción del código Morse y del código Baudot.
+
+    \item Identificar errores producidos durante una comunicación en tiempo real.
+
+    \item Analizar las ventajas y limitaciones del envío de mensajes de forma empaquetada.
+
+    \item Diseñar un protocolo para establecer, mantener y cerrar una comunicación.
+
+    \item Definir una forma clara de identificar al emisor y al receptor de cada mensaje.
+
+    \item Evitar la sobrecarga del conmutador mediante un control básico de disponibilidad.
+
+    \item Relacionar la actividad con mecanismos utilizados en las redes de computadoras modernas.
+
+\end{itemize}
+
+% =========================================================
+% PARTICIPANTES
+% =========================================================
+
+\section{Participantes y distribución de funciones}
+
+Para la primera etapa, Anggelie Velásquez y Mía Fuentes trabajaron como pareja, alternando los papeles de emisor y receptor.
+
+En la actividad de conmutación se colaboró con Javier España y José Mérida. La distribución utilizada fue la siguiente:
+
+\begin{table}[H]
+    \centering
+    \caption{Distribución de funciones durante la conmutación}
+    \begin{tabular}{p{6cm}p{7cm}}
+        \toprule
+        \textbf{Participante} & \textbf{Función} \\
+        \midrule
+        Anggelie Velásquez & Cliente emisor y receptor \\
+        Mía Fuentes & Cliente emisor y receptor \\
+        Javier España & Cliente emisor y receptor \\
+        José Mérida & Conmutador de mensajes \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% =========================================================
+% MARCO CONCEPTUAL
+% =========================================================
+
+\section{Marco conceptual}
+
+\subsection{Esquemas de comunicación}
+
+Un esquema de comunicación define la forma en que la información es representada antes de enviarse por un medio. Tanto el emisor como el receptor deben utilizar las mismas reglas para que el contenido pueda interpretarse correctamente.
+
+La efectividad de un esquema depende de factores como:
+
+\begin{itemize}[leftmargin=1.2cm]
+
+    \item La facilidad para generar las señales.
+
+    \item La capacidad de diferenciar cada símbolo.
+
+    \item La velocidad de transmisión.
+
+    \item La cantidad de errores producidos.
+
+    \item La existencia de pausas o delimitadores.
+
+    \item La posibilidad de repetir el mensaje.
+
+    \item La experiencia previa de los participantes.
+
+\end{itemize}
+
+\subsection{Código Morse}
+
+El código Morse utiliza combinaciones de señales cortas y largas, conocidas comúnmente como puntos y rayas. Cada combinación representa una letra, un número o un símbolo.
+
+En una transmisión auditiva, el receptor debe diferenciar la duración de las señales y reconocer las pausas que separan caracteres y palabras. Una pausa demasiado corta puede provocar que dos letras se interpreten como una sola secuencia.
+
+\subsection{Código Baudot}
+
+El código Baudot representa cada carácter mediante una secuencia de cinco bits. En la actividad, las letras fueron transmitidas como combinaciones de unos y ceros.
+
+Este esquema requiere que el receptor identifique correctamente cada bit y mantenga el orden exacto de la secuencia. Un error en un solo valor puede producir una letra completamente distinta.
+
+\subsection{Mensajes empaquetados}
+
+Un mensaje empaquetado se transmite como una unidad completa. En el laboratorio, el contenido era grabado como una nota de voz antes de enviarse.
+
+Esta modalidad permitió que el receptor reprodujera el audio varias veces. Sin embargo, no existía retroalimentación inmediata mientras el mensaje estaba siendo grabado.
+
+\subsection{Conmutación de mensajes}
+
+La conmutación de mensajes consiste en recibir una unidad completa de información, determinar su destino y reenviarla posteriormente.
+
+El conmutador debe conocer la dirección o identidad del receptor antes de efectuar el reenvío. En este laboratorio, esa información se indicó mediante una etiqueta de texto separada de la nota de voz.
+
+% =========================================================
+% METODOLOGÍA
+% =========================================================
+
+\section{Metodología}
+
+La actividad se desarrolló en tres etapas.
+
+En la primera etapa, cada integrante transmitió tres mensajes mediante código Morse y tres mensajes mediante código Baudot. El receptor escuchaba las señales e intentaba reconstruir el texto original.
+
+En la segunda etapa se utilizó código Morse para realizar una transmisión empaquetada. Cada participante grabó tres mensajes como notas de voz. El receptor podía reproducir el audio varias veces antes de entregar su interpretación final.
+
+En la tercera etapa, las dos parejas se organizaron para representar un sistema formado por tres clientes y un conmutador. Antes de realizar los envíos se definieron reglas para:
+
+\begin{itemize}[leftmargin=1.2cm]
+
+    \item Verificar la disponibilidad del conmutador.
+
+    \item Abrir una comunicación.
+
+    \item Identificar al emisor y al receptor.
+
+    \item Reenviar la nota de voz.
+
+    \item Confirmar el reenvío.
+
+    \item Mantener abierta la comunicación.
+
+    \item Cerrar la conexión.
+
+\end{itemize}
+
+% =========================================================
+% TRANSMISIÓN EN VIVO
+% =========================================================
+
+\section{Transmisión en vivo}
+
+\subsection{Código Morse}
+
+En esta etapa se transmitieron seis mensajes mediante código Morse. Las señales fueron enviadas en tiempo real y el receptor debía interpretar los puntos, rayas y pausas.
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados de transmisión mediante código Morse}
+    \begin{tabular}{p{2.5cm}p{5cm}p{5cm}}
+        \toprule
+        \textbf{Emisor} &
+        \textbf{Mensaje enviado} &
+        \textbf{Mensaje recibido} \\
+        \midrule
+        Anggelie & SALIMOS TEMPRANO & SALIMOS TEMPRANO \\
+        Anggelie & PREPARA LA MOCHILA & PREPARA LA MOCHILA \\
+        Anggelie & NOS VEMOS AFUERA & NOS VEMOS AFUERA \\
+        \midrule
+        Mía & TERMINÉ EL INFORME & TERMINE EL INFORME \\
+        Mía & GUARDA MI CUADERNO & GUARDA MI CUADERNO \\
+        Mía & REVISA LOS DATOS & REVISA LOS DATO \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Durante la transmisión fue necesario prestar especial atención a la duración de las señales y a las pausas entre caracteres. Cuando las pausas eran demasiado cortas, el receptor podía interpretar varias señales como parte de una misma letra.
+
+De los seis mensajes enviados, cuatro fueron recibidos correctamente y dos presentaron errores menores.
+
+\subsection{Código Baudot}
+
+La dinámica se repitió utilizando código Baudot. En este caso, cada carácter estaba representado por una secuencia de cinco bits.
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados de transmisión mediante código Baudot}
+    \begin{tabular}{p{2.5cm}p{5cm}p{5cm}}
+        \toprule
+        \textbf{Emisor} &
+        \textbf{Mensaje enviado} &
+        \textbf{Mensaje recibido} \\
+        \midrule
+        Anggelie & ENTREGA EL ARCHIVO & ENTRRGA ER ARCHIBO \\
+        Anggelie & COMPRA PAN MAÑANA & CORMRA RAN MANANA \\
+        Anggelie & LLEGA A LA OFICINA & RLEGA A RA OFICINA \\
+        \midrule
+        Mía & TERMINA LA REUNIÓN & TERMRNA RA REUNION \\
+        Mía & ESPERA MI LLAMADA & ESRERA MI LLAMARA \\
+        Mía & REVISA LA CARPETA & REVISA RA CARRETA \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En este esquema, un error en la identificación de un solo bit podía cambiar completamente una letra. También era necesario mantener correctamente el orden de cada secuencia.
+
+Ninguno de los seis mensajes fue recibido exactamente como había sido enviado. Sin embargo, algunas palabras conservaron suficientes letras para reconocer parcialmente el contenido original.
+
+% =========================================================
+% TRANSMISIÓN EMPAQUETADA
+% =========================================================
+
+\section{Transmisión empaquetada}
+
+Para esta etapa se utilizó código Morse, debido a que presentó mejores resultados durante la transmisión en vivo.
+
+Cada mensaje fue grabado completamente como una nota de voz. El receptor podía reproducir el audio varias veces, detenerse entre caracteres y comparar las señales con la tabla correspondiente.
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados de la transmisión empaquetada}
+    \begin{tabular}{p{2.5cm}p{5cm}p{5cm}}
+        \toprule
+        \textbf{Emisor} &
+        \textbf{Mensaje enviado} &
+        \textbf{Mensaje recibido} \\
+        \midrule
+        Anggelie & APAGA LA COMPUTADORA & APAGA LA COMPUTADORA \\
+        Anggelie & TRAE LOS APUNTES & TRAE LOS APUNTES \\
+        Anggelie & REUNIÓN A LAS OCHO & REUNIÓN A LAS OCHO \\
+        \midrule
+        Mía & EL LABORATORIO TERMINÓ & EL LABORATORIO TERMINÓ \\
+        Mía & MAÑANA HAY CLASE & MAÑANA HAY CLASE \\
+        Mía & ENTREGA EL REPORTE & ENTREGA EL REPORT \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La principal ventaja fue la posibilidad de reproducir el mensaje más de una vez. Esto disminuyó la presión de decodificar todo el contenido durante una única transmisión.
+
+De los seis mensajes enviados, cinco fueron decodificados correctamente y uno presentó un error menor.
+
+% =========================================================
+% ANÁLISIS
+% =========================================================
+
+\section{Análisis de los esquemas de comunicación}
+
+\subsection{¿Qué esquema fue más fácil de transmitir y recibir?}
+
+Desde la perspectiva del receptor, el código Morse resultó más sencillo que el código Baudot. Las señales cortas y largas eran más fáciles de diferenciar y las pausas entre letras ayudaban a reconocer dónde terminaba un carácter y comenzaba el siguiente.
+
+Durante la actividad se observó que el receptor debía prestar especial atención al ritmo utilizado por el emisor. Cuando las pausas eran demasiado cortas, dos letras podían interpretarse como una sola secuencia. No obstante, incluso cuando existían errores, la mayoría de los mensajes conservaban suficiente información para reconocer la frase original.
+
+El código Baudot presentó una mayor dificultad de recepción porque cada carácter estaba formado por cinco bits. Un error al escuchar uno de los valores podía producir una letra completamente diferente. También era necesario recordar el orden exacto de la secuencia antes de consultar la tabla de equivalencias.
+
+Desde la perspectiva del emisor, Baudot podía resultar más sencillo cuando la estación generaba automáticamente los bits correspondientes. En Morse, el emisor debía identificar la combinación de puntos y rayas de cada letra y producir correctamente las pausas.
+
+Por lo tanto, la facilidad dependió del papel desempeñado. Baudot podía simplificar la generación de señales para el emisor, mientras que Morse proporcionó una recepción más clara.
+
+\subsection{¿Qué esquema presentó menos errores?}
+
+El código Morse presentó menos errores que el código Baudot.
+
+En código Morse se transmitieron seis mensajes. Cuatro fueron decodificados correctamente y dos presentaron errores menores.
+
+\[
+\text{Precisión Morse}
+=
+\frac{4}{6}
+\times 100
+=
+66.67\%
+\]
+
+En código Baudot se transmitieron seis mensajes, pero ninguno fue recibido exactamente como había sido enviado.
+
+\[
+\text{Precisión Baudot}
+=
+\frac{0}{6}
+\times 100
+=
+0\%
+\]
+
+La diferencia puede explicarse por la naturaleza de ambos esquemas. En Morse, los puntos y rayas poseen duraciones distintas y pueden separarse mediante pausas. En Baudot, cada carácter requiere escuchar cinco señales binarias consecutivas. Si el receptor pierde una señal o altera su orden, el carácter completo cambia.
+
+\subsection{¿Qué dificultades involucra enviar un mensaje de forma empaquetada?}
+
+La transmisión empaquetada mejoró considerablemente los resultados. De los seis mensajes enviados mediante notas de voz, cinco fueron decodificados correctamente y solamente uno presentó un error menor.
+
+\[
+\text{Precisión empaquetada}
+=
+\frac{5}{6}
+\times 100
+=
+83.33\%
+\]
+
+La principal ventaja fue que el receptor podía reproducir la nota de voz varias veces, detenerse entre caracteres y verificar las señales antes de escribir la respuesta definitiva.
+
+Sin embargo, esta modalidad también presentó algunas dificultades. La primera fue la ausencia de retroalimentación en tiempo real. Si el emisor cometía un error durante la grabación, el receptor no podía interrumpirlo para solicitar una corrección inmediata.
+
+Además, cuando una señal no era clara, el receptor debía escuchar el mensaje varias veces. Si aun así no podía decodificarlo, tenía que enviar una solicitud adicional y esperar una nueva grabación.
+
+Por lo tanto, el envío empaquetado mejoró la precisión, pero aumentó la latencia cuando era necesario solicitar una repetición.
+
+% =========================================================
+% CONMUTACIÓN
+% =========================================================
+
+\section{Conmutación de mensajes}
+
+Para esta etapa se estableció un sistema formado por tres clientes y un conmutador. Los clientes podían actuar como emisores o receptores, mientras que el conmutador era responsable de dirigir cada mensaje.
+
+\subsection{Protocolo utilizado}
+
+\subsubsection*{1. Verificación de disponibilidad}
+
+Antes de transmitir una nota de voz, el emisor debía comprobar que el conmutador estuviera disponible.
+
+El emisor enviaba:
+
+\protocolmessage{LISTO?}
+
+Si el conmutador podía atender la solicitud, respondía:
+
+\protocolmessage{OK}
+
+En caso de encontrarse ocupado, podía responder:
+
+\protocolmessage{NO}
+
+El emisor debía esperar antes de volver a intentarlo. Esta regla evitaba que varias personas enviaran notas de voz simultáneamente.
+
+\subsubsection*{2. Apertura de la comunicación}
+
+La respuesta \texttt{OK} indicaba que el conmutador había aceptado atender al emisor.
+
+A partir de ese momento se consideraba que la comunicación estaba abierta. El emisor podía enviar más de un mensaje sin repetir \texttt{LISTO?} antes de cada nota de voz.
+
+\subsubsection*{3. Envío del contenido}
+
+El emisor enviaba la nota de voz con el mensaje codificado y después agregaba una etiqueta de direccionamiento.
+
+El formato utilizado fue:
+
+\protocolmessage{EMISOR | RECEPTOR}
+
+Por ejemplo:
+
+\protocolmessage{Anggelie | Mia}
+
+La nota de voz contenía únicamente el mensaje codificado. La información del emisor y del receptor se colocaba por separado para que el conmutador no tuviera que decodificar el audio.
+
+\subsubsection*{4. Direccionamiento}
+
+El conmutador leía la etiqueta \texttt{EMISOR | RECEPTOR} y determinaba a qué participante debía reenviar la nota de voz.
+
+Por ejemplo, si recibía:
+
+\protocolmessage{Anggelie | Mia}
+
+el conmutador reenviaba el audio al chat de Mía.
+
+Este mecanismo puede compararse con el uso de direcciones dentro de una red. El mensaje posee un origen y un destino que permiten al intermediario decidir hacia dónde debe enviarlo.
+
+\subsubsection*{5. Confirmación de reenvío}
+
+Después de reenviar la nota de voz al destinatario, el conmutador respondía al emisor:
+
+\protocolmessage{ENVIADO}
+
+Esta confirmación indicaba que el mensaje había sido procesado y reenviado correctamente.
+
+La confirmación no garantizaba que el receptor ya hubiera decodificado el contenido. Únicamente indicaba que el conmutador había completado su función.
+
+\subsubsection*{6. Continuación de la comunicación}
+
+Después de recibir \texttt{ENVIADO}, el emisor podía transmitir otro mensaje utilizando nuevamente la etiqueta:
+
+\protocolmessage{EMISOR | RECEPTOR}
+
+La comunicación permanecía abierta hasta que el emisor solicitara explícitamente el cierre.
+
+\subsubsection*{7. Cierre de la comunicación}
+
+Cuando el emisor terminaba de enviar sus mensajes, escribía:
+
+\protocolmessage{CERRAR}
+
+El conmutador respondía:
+
+\protocolmessage{ADIOS}
+
+Con esta respuesta se consideraba finalizada la comunicación. El conmutador quedaba disponible para atender una nueva solicitud.
+
+% =========================================================
+% EJEMPLO
+% =========================================================
+
+\subsection{Ejemplo de aplicación del protocolo}
+
+Para demostrar el funcionamiento del protocolo se realizó el siguiente intercambio:
+
+\begin{enumerate}[leftmargin=1.2cm]
+
+    \item Anggelie envió el mensaje \texttt{LISTO?} a José Mérida.
+
+    \item José, actuando como conmutador, respondió \texttt{OK} para confirmar que se encontraba disponible.
+
+    \item Anggelie grabó una nota de voz en código Morse con el mensaje \textit{``PREPARA LA MOCHILA''}.
+
+    \item Después del audio, Anggelie envió la etiqueta:
+
+    \begin{center}
+        \texttt{Anggelie | Mia}
+    \end{center}
+
+    \item José identificó a Mía como la destinataria y le reenvió la nota de voz.
+
+    \item Después de completar el reenvío, José respondió a Anggelie con el mensaje \texttt{ENVIADO}.
+
+    \item Mía escuchó la nota de voz y decodificó el contenido.
+
+    \item Al terminar la transmisión, Anggelie envió \texttt{CERRAR}.
+
+    \item José respondió \texttt{ADIOS}, indicando que la conexión había finalizado.
+
+\end{enumerate}
+
+% =========================================================
+% DIAGRAMA
+% =========================================================
+
+\subsection{Diagrama del protocolo}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        every node/.style={
+            font=\small,
+            align=center
+        },
+        client/.style={
+            rectangle,
+            rounded corners,
+            draw=uvggreen,
+            thick,
+            fill=lightgreen,
+            minimum width=3.4cm,
+            minimum height=1cm
+        },
+        switch/.style={
+            rectangle,
+            rounded corners,
+            draw=black,
+            thick,
+            fill=lightgray,
+            minimum width=3.8cm,
+            minimum height=1.2cm
+        },
+        message/.style={
+            -{Latex[length=3mm]},
+            thick
+        }
+    ]
+
+        \node[client] (sender) {Cliente emisor\\Anggelie};
+        \node[switch, right=5.5cm of sender] (switch) {Conmutador\\José Mérida};
+        \node[client, below=3.4cm of switch] (receiver) {Cliente receptor\\Mía};
+
+        \draw[message]
+            ([yshift=0.35cm]sender.east)
+            --
+            node[above]{\texttt{LISTO?}}
+            ([yshift=0.35cm]switch.west);
+
+        \draw[message]
+            ([yshift=-0.35cm]switch.west)
+            --
+            node[below]{\texttt{OK}}
+            ([yshift=-0.35cm]sender.east);
+
+        \draw[message]
+            ([xshift=0.35cm]sender.south)
+            |-
+            node[pos=0.26,left]{Nota de voz}
+            node[pos=0.72,above]{\texttt{Anggelie | Mia}}
+            ([xshift=-0.35cm]switch.south);
+
+        \draw[message]
+            ([xshift=0.35cm]switch.south)
+            --
+            node[right]{Reenvío}
+            ([xshift=0.35cm]receiver.north);
+
+        \draw[message]
+            ([xshift=-0.35cm]switch.south)
+            |-
+            node[pos=0.67,below]{\texttt{ENVIADO}}
+            ([xshift=-0.35cm]sender.south);
+
+    \end{tikzpicture}
+
+    \caption{Flujo general de comunicación mediante el conmutador}
+\end{figure}
+
+% =========================================================
+% FUNCIONAMIENTO DEL PROTOCOLO
+% =========================================================
+
+\subsection{Descripción del funcionamiento}
+
+El protocolo se diseñó para separar el contenido del mensaje de la información necesaria para dirigirlo. La nota de voz contenía el mensaje codificado, mientras que el texto \texttt{EMISOR | RECEPTOR} indicaba su ruta.
+
+El conmutador no debía interpretar ni decodificar el contenido. Su responsabilidad consistía en:
+
+\begin{enumerate}[leftmargin=1.2cm]
+
+    \item Verificar su disponibilidad.
+
+    \item Aceptar la comunicación.
+
+    \item Recibir la nota de voz.
+
+    \item Leer la etiqueta de direccionamiento.
+
+    \item Reenviar el audio al destinatario.
+
+    \item Confirmar el reenvío.
+
+    \item Cerrar la comunicación.
+
+\end{enumerate}
+
+La separación de responsabilidades simplificó el funcionamiento. Los clientes se ocupaban de codificar y decodificar, mientras que el conmutador administraba el transporte.
+
+% =========================================================
+% CONTROL DE SOBRECARGA
+% =========================================================
+
+\subsection{Control de sobrecarga}
+
+El mensaje \texttt{LISTO?} funcionó como una solicitud de acceso al servicio. El conmutador solamente respondía \texttt{OK} cuando estaba disponible.
+
+Esta regla evitó que varios emisores enviaran notas de voz simultáneamente. Sin embargo, el sistema permitía únicamente una comunicación activa.
+
+Una posible situación problemática ocurriría si un usuario recibiera \texttt{OK} pero tardara demasiado en enviar su audio. Durante ese período, el conmutador permanecería ocupado y los demás participantes tendrían que esperar.
+
+Para mejorar el protocolo podría agregarse un tiempo máximo. Por ejemplo, si el emisor no envía contenido durante 30 segundos, la comunicación podría cerrarse automáticamente.
+
+% =========================================================
+% VENTAJAS Y DESVENTAJAS
+% =========================================================
+
+\subsection{¿Qué posibilidades incluye la introducción de un conmutador?}
+
+La introducción de un conmutador permitió centralizar la comunicación. En lugar de que cada participante tuviera que coordinarse directamente con todos los demás, cada cliente solamente necesitaba comunicarse con el conmutador.
+
+Esto permitió:
+
+\begin{itemize}[leftmargin=1.2cm]
+
+    \item Centralizar el direccionamiento.
+
+    \item Controlar el orden de atención.
+
+    \item Confirmar el reenvío de los mensajes.
+
+    \item Facilitar la incorporación de más clientes.
+
+    \item Separar el contenido del mensaje de la información de destino.
+
+    \item Evitar conexiones directas entre todos los participantes.
+
+\end{itemize}
+
+El conmutador también podría almacenar temporalmente mensajes cuando el receptor no se encuentre disponible. Además, podría registrar el orden de llegada, aplicar prioridades o rechazar solicitudes cuando el sistema esté ocupado.
+
+\subsection{Ventajas de agregar más conmutadores}
+
+Agregar más conmutadores permitiría distribuir la carga entre varios puntos del sistema.
+
+Entre las principales ventajas se encuentran:
+
+\begin{itemize}[leftmargin=1.2cm]
+
+    \item Mayor capacidad de atención.
+
+    \item Reducción de los tiempos de espera.
+
+    \item Posibilidad de atender varias transmisiones simultáneamente.
+
+    \item Mayor tolerancia a fallos.
+
+    \item Menor dependencia de un único punto central.
+
+    \item Posibilidad de organizar usuarios por grupos o zonas.
+
+\end{itemize}
+
+\subsection{Desventajas de agregar más conmutadores}
+
+Aunque varios conmutadores pueden mejorar el rendimiento, también aumentan la complejidad.
+
+Sería necesario definir:
+
+\begin{itemize}[leftmargin=1.2cm]
+
+    \item Cómo seleccionar el conmutador adecuado.
+
+    \item Cómo transferir mensajes entre conmutadores.
+
+    \item Cómo evitar mensajes duplicados.
+
+    \item Cómo mantener sincronizado el estado de las conexiones.
+
+    \item Cómo recuperar la comunicación cuando un conmutador falla.
+
+    \item Cómo evitar rutas innecesariamente largas.
+
+\end{itemize}
+
+Por lo tanto, agregar más conmutadores mejora la capacidad y la disponibilidad, pero requiere protocolos adicionales de coordinación.
+
+% =========================================================
+% DISCUSIÓN
+% =========================================================
+
+\section{Discusión}
+
+El laboratorio permitió observar que incluso una comunicación aparentemente sencilla requiere múltiples decisiones de diseño.
+
+En la transmisión en vivo, el principal desafío fue interpretar las señales inmediatamente. El receptor debía escuchar, registrar y traducir el mensaje sin perder el ritmo de la transmisión.
+
+La modalidad empaquetada redujo esta presión porque permitió repetir el audio. Esta mejora puede compararse con el almacenamiento temporal de datos antes de su procesamiento.
+
+La etapa de conmutación demostró que centralizar las comunicaciones simplifica las conexiones entre clientes. No obstante, también crea una dependencia del nodo central.
+
+El intercambio \texttt{LISTO?/OK} puede interpretarse como una negociación inicial. La respuesta \texttt{ENVIADO} funciona como una confirmación de procesamiento, mientras que \texttt{CERRAR/ADIOS} representa una terminación explícita.
+
+Aunque el protocolo funcionó para cuatro participantes, no sería suficiente para un sistema de gran escala. Sería necesario incorporar colas, identificadores únicos, temporizadores, confirmaciones del receptor y mecanismos de recuperación ante fallos.
+
+La actividad permitió comprender que los protocolos deben buscar un equilibrio entre simplicidad, confiabilidad, velocidad y escalabilidad.
+
+% =========================================================
+% EVIDENCIAS
+% =========================================================
+
+\section{Evidencias de la actividad}
+
+Durante la actividad se realizaron intercambios de notas de voz y mensajes de texto para comprobar el funcionamiento del protocolo.
+
+Las evidencias recomendadas son:
+
+\begin{itemize}[leftmargin=1.2cm]
+
+    \item Solicitud \texttt{LISTO?}.
+
+    \item Respuesta \texttt{OK}.
+
+    \item Nota de voz enviada.
+
+    \item Etiqueta \texttt{EMISOR | RECEPTOR}.
+
+    \item Confirmación \texttt{ENVIADO}.
+
+    \item Cierre mediante \texttt{CERRAR} y \texttt{ADIOS}.
+
+\end{itemize}
+
+Para agregar una captura en Overleaf, debe subirse la imagen al proyecto y utilizar el siguiente formato:
+
+\begin{verbatim}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{nombre-imagen.png}
+    \caption{Descripción de la evidencia}
+\end{figure}
+\end{verbatim}
+
+% =========================================================
+% CONCLUSIONES
+% =========================================================
+
+\section{Conclusiones}
+
+\begin{enumerate}[leftmargin=1.2cm]
+
+    \item La transmisión de información requiere que el emisor y el receptor compartan reglas claras para representar e interpretar los mensajes.
+
+    \item El código Morse presentó señales más fáciles de diferenciar para el receptor, mientras que Baudot exigió mantener correctamente el orden de cada secuencia binaria.
+
+    \item Morse obtuvo una precisión del 66.67\%, mientras que Baudot no presentó mensajes completamente correctos.
+
+    \item Los mensajes empaquetados facilitaron la decodificación porque podían reproducirse varias veces.
+
+    \item La transmisión empaquetada obtuvo una precisión del 83.33\%, superior a la transmisión en vivo.
+
+    \item La incorporación de un conmutador centralizó el direccionamiento y redujo la necesidad de comunicaciones directas entre todos los participantes.
+
+    \item El mecanismo \texttt{LISTO?/OK} permitió comprobar la disponibilidad del conmutador antes de iniciar una transmisión.
+
+    \item La etiqueta \texttt{EMISOR | RECEPTOR} permitió separar la información de direccionamiento del contenido codificado.
+
+    \item La confirmación \texttt{ENVIADO} proporcionó evidencia de que el mensaje había sido procesado y reenviado.
+
+    \item El uso de un solo conmutador fue suficiente para un grupo pequeño, pero podría producir problemas de disponibilidad y escalabilidad en un sistema más grande.
+
+    \item Agregar múltiples conmutadores permitiría distribuir la carga, aunque requeriría mecanismos adicionales de coordinación.
+
+    \item La actividad permitió relacionar conceptos prácticos con mecanismos utilizados en redes modernas, como establecimiento de conexión, direccionamiento, confirmaciones, control de flujo y cierre de sesiones.
+
+\end{enumerate}
+
+% =========================================================
+% REFERENCIAS
+% =========================================================
+
+\section{Referencias}
+
+\begin{thebibliography}{9}
+
+    \bibitem{lab}
+    Universidad del Valle de Guatemala.
+    \textit{Laboratorio 1: Esquemas de comunicación e introducción a Wireshark}.
+    CC3067 -- Redes, Semestre II, 2026.
+
+    \bibitem{morse}
+    International Telecommunication Union.
+    \textit{International Morse Code}.
+    Recommendation ITU-R M.1677.
+
+    \bibitem{kurose}
+    James F. Kurose y Keith W. Ross.
+    \textit{Computer Networking: A Top-Down Approach}.
+    Pearson.
+
+    \bibitem{tanenbaum}
+    Andrew S. Tanenbaum y David J. Wetherall.
+    \textit{Computer Networks}.
+    Pearson.
+
+    \bibitem{wireshark}
+    Wireshark Foundation.
+    \textit{Wireshark User's Guide}.
+    Disponible en:
+    \url{https://www.wireshark.org/docs/wsug_html_chunked/}
+
+\end{thebibliography}
+
+\end{document}
