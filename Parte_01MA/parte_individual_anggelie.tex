@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{amsmath}
+\usepackage{url}
+
+\pagestyle{plain}
+\setstretch{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdftitle={Lab1 - Esquemas de comunicación e Intro a Wireshark},
+    pdfauthor={Anggelie Velásquez Asencio}
+}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Universidad del Valle de Guatemala}}\\[0.2cm]
+    {\large Facultad de Ingeniería}\\
+    {\large Redes}\\[1cm]
+
+    {\large \textbf{Anggelie Velásquez Asencio}}\\
+    {\large 221181}\\[0.8cm]
+
+    {\Large \textbf{Lab1 - Esquemas de comunicación e Intro a Wireshark}}\\[0.6cm]
+    {\large Fecha de entrega: 13 de julio de 2026}\\[0.8cm]
+\end{center}
+
+\section*{Serie 3.6}
+
+\begin{enumerate}[leftmargin=1.4cm]
+    \item ¿Qué versión de HTTP está ejecutando su navegador?
+    \begin{itemize}[leftmargin=1cm]
+        \item HTTP/1.1.
+    \end{itemize}
+
+    \item ¿Qué versión de HTTP está ejecutando el servidor?
+    \begin{itemize}[leftmargin=1cm]
+        \item HTTP/1.1.
+    \end{itemize}
+
+    \item ¿Qué lenguajes (si aplica) indica el navegador que acepta al servidor?
+    \begin{itemize}[leftmargin=1cm]
+        \item El navegador indica que acepta contenido principalmente en español e inglés, mediante el encabezado \texttt{Accept-Language} (\texttt{es-GT, es, en-US, en}).
+    \end{itemize}
+
+    \item ¿Cuántos bytes de contenido fueron devueltos por el servidor?
+    \begin{itemize}[leftmargin=1cm]
+        \item El servidor devolvió 81 bytes de contenido, según el encabezado \texttt{Content-Length} de la respuesta HTTP.
+    \end{itemize}
+
+    \item En el caso que haya un problema de rendimiento mientras se descarga la página, ¿en qué elementos de la red convendría “escuchar” los paquetes? ¿Es conveniente instalar Wireshark en el servidor? Justifique.
+    \begin{itemize}[leftmargin=1cm]
+        \item Conviene capturar paquetes en el cliente, en los dispositivos intermedios (switches y routers) y cerca del servidor para identificar dónde se presenta el problema. Instalar Wireshark en el servidor es útil para tareas de diagnóstico específicas, pero no es recomendable mantenerlo ejecutándose permanentemente en un servidor de producción debido al consumo de recursos y a los posibles riesgos de seguridad.
+    \end{itemize}
+\end{enumerate}
+
+\section*{Discusión}
+
+Se entendió cómo se representan, transmiten y analizan los datos dentro de una red de comunicación. En la primera parte, cuando se realizaron los códigos Morse y Baudot, se observó que el código Morse fue más sencillo de interpretar por parte del receptor debido a que la diferencia entre puntos, rayas y pausas facilita la identificación de los caracteres. Sin embargo, el código Baudot fue más difícil, ya que un error en un solo bit modificaba completamente el carácter recibido. La transmisión mediante mensajes empaquetados mejoró la precisión al brindar la posibilidad de reproducir nuevamente el mensaje antes de interpretarlo, aunque aumentó el tiempo necesario para completar la comunicación. La actividad de conmutación nos ayudó a comprender por qué existe un intermediario encargado de direccionar mensajes y controlar el acceso al medio de comunicación, mostrando conceptos similares a los utilizados por los dispositivos de red modernos.
+
+En la segunda parte del laboratorio se utilizó Wireshark como analizador de paquetes para observar el tráfico real de una red. Mediante esta parte, se aprendió a personalizar el entorno de trabajo mediante perfiles, reglas de color, filtros y la configuración de un Ring Buffer. Luego se analizaron los paquetes HTTP, identificando la comunicación entre el navegador y el servidor, la versión del protocolo utilizada, los encabezados HTTP y el tamaño del contenido transmitido. Con esta parte se pudo relacionar los conceptos teóricos vistos en la clase con el comportamiento real de una comunicación en Internet y comprender la utilidad de Wireshark como herramienta de diagnóstico, monitoreo y solución de problemas en redes.
+
+\section*{Conclusiones}
+
+\begin{enumerate}[leftmargin=1.4cm]
+    \item La transmisión de información requiere protocolos bien definidos para garantizar que el emisor y el receptor interpreten correctamente los mensajes.
+    \item El código Morse presentó un mejor desempeño durante la comunicación en comparación con el código Baudot, debido a que sus señales son más fáciles de diferenciar y generan una menor cantidad de errores durante la recepción.
+    \item La implementación de un conmutador permitió entender cómo funcionan los dispositivos intermediarios dentro de una red, facilitando el direccionamiento y el control de la comunicación entre varios participantes.
+    \item El uso de Wireshark ayudó a entender cómo funciona el tráfico de red en tiempo real, identificar protocolos de comunicación como HTTP y comprender la información contenida en los encabezados de cada paquete.
+\end{enumerate}
+
+\section*{Referencias}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Wireshark Foundation. \textit{Wireshark User's Guide}. Disponible en: \url{https://www.wireshark.org/docs/wsug_html_chunked/}
+    \item Fielding, R., Nottingham, M. \& Reschke, J. \textit{RFC 9112: HTTP/1.1}. Internet Engineering Task Force (IETF). Disponible en: \url{https://www.rfc-editor.org/rfc/rfc9112}
+\end{itemize}
+
+\end{document}
